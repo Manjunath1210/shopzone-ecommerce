@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">THE EVERYDAY TECH STORE</p><h1>Good tech. <span>Great days.</span></h1><p>Find useful everyday gadgets at friendly prices.</p><a class="button light" href="#products">Explore products</a></section>
+<section class="section" id="products"><div class="section-heading"><div><p class="eyebrow">SHOP OUR PICKS</p><h2>Featured products</h2></div><span class="muted">Simple demo catalogue</span></div><div class="product-grid">
+{% for product in products %}<article class="product-card"><div class="product-art">{{ product.emoji }}</div><p class="eyebrow">SHOPZONE ESSENTIALS</p><h3>{{ product.name }}</h3><p class="muted">{{ product.description }}</p><div class="buy-row"><strong>₹{{ "{:,}".format(product.price) }}</strong><form action="{{ url_for('add_to_cart',product_id=product.id) }}" method="post"><button class="button" type="submit">Add to cart</button></form></div></article>{% endfor %}
+</div></section>{% endblock %}
