@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: shopzone-web
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-replace-this-secret-before-real-use}
+      DATABASE_PATH: /data/shopzone.db
+    volumes:
+      - shopzone_data:/data
+    restart: unless-stopped
+volumes:
+  shopzone_data:
